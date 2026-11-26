@@ -1,0 +1,737 @@
+{
+  "title": "BMad Method curriculum for Bernard",
+  "source": "Copied from the BMad Onboarding Academy (bma-* skills) on 2026-11-26.",
+  "areas": [
+    {
+      "id": "foundations",
+      "title": "AI Foundations",
+      "summary": "The AI concepts a person needs before the BMad Method makes sense.",
+      "tiers": {
+        "0": "What this thing is",
+        "1": "How it acts",
+        "2": "The parts of the harness",
+        "3": "Judgment"
+      }
+    },
+    {
+      "id": "bmad-core",
+      "title": "BMad Core",
+      "summary": "What BMad is, the four phases, and the three practices every role follows.",
+      "tiers": {
+        "4": "What BMad is",
+        "5": "The practices"
+      }
+    },
+    {
+      "id": "role-dev",
+      "title": "The Dev Role",
+      "summary": "Every phase of the workflow map from the developer's side, and the sprint discipline they use daily.",
+      "tiers": {
+        "6": "The dev's place, and the phases",
+        "7": "Running a sprint",
+        "8": "Discipline and recovery"
+      },
+      "roles": [
+        "dev"
+      ]
+    },
+    {
+      "id": "role-ba",
+      "title": "The BA Role",
+      "summary": "Owning the planning phase, writing a PRD others can build from, and stopping when it is written.",
+      "tiers": {
+        "9": "Ownership and its edges",
+        "10": "Doing it well, and handing over"
+      },
+      "roles": [
+        "ba"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "llm-basics",
+      "area": "foundations",
+      "tier": 0,
+      "title": "What a model actually is",
+      "summary": "LLM, token, next-token prediction, non-determinism, knowledge cutoff, model families and tiers.",
+      "prereqs": [],
+      "terms": [
+        "LLM",
+        "token",
+        "model family",
+        "knowledge cutoff",
+        "non-determinism"
+      ]
+    },
+    {
+      "id": "prompt-and-system-prompt",
+      "area": "foundations",
+      "tier": 0,
+      "title": "Prompt and system prompt",
+      "summary": "The two kinds of instruction a model receives, and why the system prompt is different.",
+      "prereqs": [
+        "llm-basics"
+      ],
+      "terms": [
+        "prompt",
+        "system prompt"
+      ]
+    },
+    {
+      "id": "context-window",
+      "area": "foundations",
+      "tier": 0,
+      "title": "The context window",
+      "summary": "The finite space holding everything the model knows right now.",
+      "prereqs": [
+        "llm-basics"
+      ],
+      "terms": [
+        "context window"
+      ]
+    },
+    {
+      "id": "context-rot-and-compaction",
+      "area": "foundations",
+      "tier": 0,
+      "title": "Context rot and compaction",
+      "summary": "Why a filling window degrades quality, and what compaction trades away to buy room.",
+      "prereqs": [
+        "context-window"
+      ],
+      "terms": [
+        "context rot",
+        "compaction"
+      ]
+    },
+    {
+      "id": "context-engineering",
+      "area": "foundations",
+      "tier": 0,
+      "title": "Context engineering",
+      "summary": "The discipline of deciding what enters the context window, and when.",
+      "prereqs": [
+        "context-window",
+        "context-rot-and-compaction"
+      ],
+      "terms": [
+        "context engineering"
+      ]
+    },
+    {
+      "id": "tools-and-tool-calling",
+      "area": "foundations",
+      "tier": 1,
+      "title": "Tools and tool calling",
+      "summary": "How a model acts on the world instead of only talking about it.",
+      "prereqs": [
+        "prompt-and-system-prompt"
+      ],
+      "terms": [
+        "tool",
+        "tool call",
+        "tool result"
+      ]
+    },
+    {
+      "id": "the-agentic-loop",
+      "area": "foundations",
+      "tier": 1,
+      "title": "The agentic loop",
+      "summary": "Reason, act, observe, repeat — and who decides when it stops.",
+      "prereqs": [
+        "tools-and-tool-calling"
+      ],
+      "terms": [
+        "agentic loop",
+        "ReAct",
+        "turn"
+      ]
+    },
+    {
+      "id": "agent-vs-workflow",
+      "area": "foundations",
+      "tier": 1,
+      "title": "Agent vs. workflow",
+      "summary": "The distinction the whole BMad Method is built on: predefined code paths vs. a model directing its own process.",
+      "prereqs": [
+        "the-agentic-loop"
+      ],
+      "terms": [
+        "agent",
+        "workflow",
+        "agentic system"
+      ],
+      "keystone": true
+    },
+    {
+      "id": "harness",
+      "area": "foundations",
+      "tier": 1,
+      "title": "The harness",
+      "summary": "Agent = Model + Harness. Everything that is not the model itself.",
+      "prereqs": [
+        "agent-vs-workflow",
+        "tools-and-tool-calling"
+      ],
+      "terms": [
+        "harness"
+      ]
+    },
+    {
+      "id": "skills",
+      "area": "foundations",
+      "tier": 2,
+      "title": "Skills",
+      "summary": "A folder of instructions, scripts and resources, loaded by progressive disclosure.",
+      "prereqs": [
+        "harness",
+        "context-window"
+      ],
+      "terms": [
+        "skill",
+        "SKILL.md",
+        "progressive disclosure"
+      ]
+    },
+    {
+      "id": "mcp",
+      "area": "foundations",
+      "tier": 2,
+      "title": "MCP",
+      "summary": "Model Context Protocol — the standard way external tools plug into an agent.",
+      "prereqs": [
+        "tools-and-tool-calling",
+        "harness"
+      ],
+      "terms": [
+        "MCP",
+        "MCP server"
+      ]
+    },
+    {
+      "id": "memory-and-persistence",
+      "area": "foundations",
+      "tier": 2,
+      "title": "Memory and persistence",
+      "summary": "Files are the memory. The chat is not.",
+      "prereqs": [
+        "context-window",
+        "harness"
+      ],
+      "terms": [
+        "memory",
+        "persistence",
+        "AGENTS.md",
+        "CLAUDE.md"
+      ]
+    },
+    {
+      "id": "subagents",
+      "area": "foundations",
+      "tier": 2,
+      "title": "Subagents",
+      "summary": "Delegating work to an isolated context window, and why that protects the main one.",
+      "prereqs": [
+        "harness",
+        "context-window"
+      ],
+      "terms": [
+        "subagent",
+        "context isolation"
+      ],
+      "role_optional_for": [
+        "ba",
+        "pm"
+      ]
+    },
+    {
+      "id": "loops",
+      "area": "foundations",
+      "tier": 2,
+      "title": "Loops",
+      "summary": "Autonomous loops that restart with a fresh context each iteration and read their state from files.",
+      "prereqs": [
+        "the-agentic-loop",
+        "memory-and-persistence"
+      ],
+      "terms": [
+        "loop",
+        "Ralph loop",
+        "autonomous loop"
+      ],
+      "role_optional_for": [
+        "ba",
+        "pm"
+      ]
+    },
+    {
+      "id": "models-effort-and-self-bias",
+      "area": "foundations",
+      "tier": 3,
+      "title": "Models, effort, and self-bias",
+      "summary": "Choosing a model and a reasoning budget — and why a different model family should review the work.",
+      "prereqs": [
+        "llm-basics"
+      ],
+      "terms": [
+        "effort",
+        "reasoning budget",
+        "self-bias"
+      ]
+    },
+    {
+      "id": "verification-and-ground-truth",
+      "area": "foundations",
+      "tier": 3,
+      "title": "Verification and ground truth",
+      "summary": "Hallucination, and why tool output beats a model's confidence every time.",
+      "prereqs": [
+        "tools-and-tool-calling"
+      ],
+      "terms": [
+        "hallucination",
+        "ground truth",
+        "verification"
+      ]
+    },
+    {
+      "id": "guides-and-sensors",
+      "area": "foundations",
+      "tier": 3,
+      "title": "Guides and sensors",
+      "summary": "Steering before the fact vs. catching after it; deterministic checks vs. judgment calls.",
+      "prereqs": [
+        "verification-and-ground-truth",
+        "harness"
+      ],
+      "terms": [
+        "guide",
+        "sensor",
+        "feedforward",
+        "feedback",
+        "computational",
+        "inferential"
+      ],
+      "role_optional_for": [
+        "ba",
+        "pm"
+      ]
+    },
+    {
+      "id": "token-economics",
+      "area": "foundations",
+      "tier": 3,
+      "title": "Token economics",
+      "summary": "What things cost, and why nearly every BMad practice traces back to it.",
+      "prereqs": [
+        "context-window",
+        "models-effort-and-self-bias"
+      ],
+      "terms": [
+        "token economics",
+        "cache",
+        "input tokens",
+        "output tokens"
+      ]
+    },
+    {
+      "id": "what-is-bmad",
+      "area": "bmad-core",
+      "tier": 4,
+      "title": "What BMad is",
+      "summary": "Structure over smarter models: roles, handoffs, file-based memory, quality gates.",
+      "prereqs": [
+        "agent-vs-workflow",
+        "context-engineering"
+      ],
+      "terms": [
+        "BMad Method",
+        "module",
+        "artifact"
+      ]
+    },
+    {
+      "id": "bmad-layout-and-help",
+      "area": "bmad-core",
+      "tier": 4,
+      "title": "The layout, and bmad-help",
+      "summary": "Where the framework lives, where your work lands, and the skill that tells you what to do next.",
+      "prereqs": [
+        "what-is-bmad",
+        "skills"
+      ],
+      "terms": [
+        "bmad-help",
+        "project-context.md"
+      ]
+    },
+    {
+      "id": "the-workflow-map",
+      "area": "bmad-core",
+      "tier": 4,
+      "title": "The workflow map",
+      "summary": "Four phases end to end, what each produces, and how each document becomes the next phase's context.",
+      "prereqs": [
+        "bmad-layout-and-help"
+      ],
+      "terms": [
+        "phase",
+        "PRD",
+        "epic",
+        "story",
+        "sprint"
+      ]
+    },
+    {
+      "id": "practice-fresh-context",
+      "area": "bmad-core",
+      "tier": 5,
+      "title": "Practice 1 — a fresh context window per workflow",
+      "summary": "Every workflow starts in a new context window. Compaction is never a substitute.",
+      "prereqs": [
+        "context-rot-and-compaction",
+        "the-workflow-map"
+      ],
+      "terms": [
+        "compaction"
+      ],
+      "mechanism_first": true
+    },
+    {
+      "id": "practice-workflow-vs-research",
+      "area": "bmad-core",
+      "tier": 5,
+      "title": "Practice 2 — workflow mode and research mode",
+      "summary": "Workflows are strictly linear and do exactly what they are defined to do. Research is a separate mode, and never comes first.",
+      "prereqs": [
+        "agent-vs-workflow",
+        "the-workflow-map"
+      ],
+      "terms": [
+        "workflow mode",
+        "research mode"
+      ],
+      "mechanism_first": true
+    },
+    {
+      "id": "practice-scope-stability",
+      "area": "bmad-core",
+      "tier": 5,
+      "title": "Practice 3 — scope stability",
+      "summary": "Once sprint development starts, the PRD essentially never changes. Every change compounds.",
+      "prereqs": [
+        "the-workflow-map"
+      ],
+      "terms": [
+        "scope",
+        "correct-course",
+        "rework"
+      ],
+      "mechanism_first": true
+    },
+    {
+      "id": "anti-patterns",
+      "area": "bmad-core",
+      "tier": 5,
+      "title": "Naming the failure modes",
+      "summary": "The named mistakes, so you can recognise them in yourself before they cost a sprint.",
+      "prereqs": [
+        "practice-fresh-context",
+        "practice-workflow-vs-research",
+        "practice-scope-stability"
+      ],
+      "terms": []
+    },
+    {
+      "id": "dev-role-in-bmad",
+      "area": "role-dev",
+      "tier": 6,
+      "title": "Where the dev sits",
+      "summary": "Consumer of every upstream artifact, owner of Phase 4 — and why that means understanding phases you never run.",
+      "prereqs": [
+        "what-is-bmad",
+        "the-workflow-map"
+      ],
+      "terms": [
+        "upstream",
+        "downstream"
+      ]
+    },
+    {
+      "id": "phase-1-analysis",
+      "area": "role-dev",
+      "tier": 6,
+      "title": "Phase 1 — analysis, from the dev's side",
+      "summary": "What the optional analysis workflows produce, and what it tells a dev when they exist or do not.",
+      "prereqs": [
+        "dev-role-in-bmad"
+      ],
+      "terms": [
+        "product brief",
+        "PRFAQ"
+      ]
+    },
+    {
+      "id": "phase-2-planning",
+      "area": "role-dev",
+      "tier": 6,
+      "title": "Phase 2 — planning, from the dev's side",
+      "summary": "What a good PRD gives you, and what to do when it does not give you enough.",
+      "prereqs": [
+        "phase-1-analysis"
+      ],
+      "terms": [
+        "PRD",
+        "SPEC",
+        "acceptance criteria"
+      ]
+    },
+    {
+      "id": "phase-3-solutioning",
+      "area": "role-dev",
+      "tier": 6,
+      "title": "Phase 3 — solutioning, from the dev's side",
+      "summary": "Architecture, epics and stories, and the readiness gate — the last cheap moment to catch a problem.",
+      "prereqs": [
+        "phase-2-planning"
+      ],
+      "terms": [
+        "architecture",
+        "epic",
+        "readiness gate"
+      ]
+    },
+    {
+      "id": "phase-4-implementation",
+      "area": "role-dev",
+      "tier": 6,
+      "title": "Phase 4 — the workflows you own",
+      "summary": "The seven implementation workflows: what each is for and what it produces.",
+      "prereqs": [
+        "phase-3-solutioning"
+      ],
+      "terms": [
+        "sprint-status.yaml",
+        "story file",
+        "retrospective"
+      ]
+    },
+    {
+      "id": "the-sprint-loop",
+      "area": "role-dev",
+      "tier": 7,
+      "title": "The sprint loop in practice",
+      "summary": "The daily cycle: create story, develop, review, next. One story at a time.",
+      "prereqs": [
+        "phase-4-implementation"
+      ],
+      "terms": [
+        "sprint",
+        "story slug"
+      ]
+    },
+    {
+      "id": "model-and-effort-recipe",
+      "area": "role-dev",
+      "tier": 7,
+      "title": "Which model, which effort, and why",
+      "summary": "The strongest model for creation and development; a different family for review. The core operational discipline.",
+      "prereqs": [
+        "the-sprint-loop",
+        "models-effort-and-self-bias"
+      ],
+      "terms": [
+        "effort",
+        "self-bias",
+        "model family"
+      ]
+    },
+    {
+      "id": "project-context-and-handoff",
+      "area": "role-dev",
+      "tier": 7,
+      "title": "Project context and the handoff chain",
+      "summary": "project-context.md, and how each document becomes the next phase's context.",
+      "prereqs": [
+        "phase-3-solutioning",
+        "memory-and-persistence"
+      ],
+      "terms": [
+        "project-context.md"
+      ]
+    },
+    {
+      "id": "quick-flow",
+      "area": "role-dev",
+      "tier": 7,
+      "title": "Quick Flow, and when it is a shortcut you pay for",
+      "summary": "bmad-quick-dev and bmad-dev-auto: skipping phases 1-3 deliberately rather than accidentally.",
+      "prereqs": [
+        "phase-4-implementation"
+      ],
+      "terms": [
+        "Quick Flow"
+      ]
+    },
+    {
+      "id": "dev-practices-applied",
+      "area": "role-dev",
+      "tier": 8,
+      "title": "The three practices in a dev's day",
+      "summary": "What fresh context, workflow mode and scope stability actually cost and save inside a sprint.",
+      "prereqs": [
+        "practice-fresh-context",
+        "practice-workflow-vs-research",
+        "practice-scope-stability",
+        "the-sprint-loop"
+      ],
+      "terms": []
+    },
+    {
+      "id": "dev-recovery",
+      "area": "role-dev",
+      "tier": 8,
+      "title": "When it goes wrong",
+      "summary": "A failed review, a story that was really three, a blocked dependency, a change mid-sprint.",
+      "prereqs": [
+        "dev-practices-applied"
+      ],
+      "terms": [
+        "correct-course",
+        "blocked"
+      ]
+    },
+    {
+      "id": "ba-role-in-bmad",
+      "area": "role-ba",
+      "tier": 9,
+      "title": "What the BA owns",
+      "summary": "The planning phase: where it starts, what it produces, and who is waiting for it.",
+      "prereqs": [
+        "what-is-bmad",
+        "the-workflow-map"
+      ],
+      "terms": [
+        "planning phase",
+        "stakeholder"
+      ]
+    },
+    {
+      "id": "ba-boundary",
+      "area": "role-ba",
+      "tier": 9,
+      "title": "The boundary — PRD written means done",
+      "summary": "Where the BA's work ends, who picks it up, and why the line is drawn there.",
+      "prereqs": [
+        "ba-role-in-bmad"
+      ],
+      "terms": [
+        "handoff",
+        "tech lead"
+      ]
+    },
+    {
+      "id": "analysis-for-ba",
+      "area": "role-ba",
+      "tier": 9,
+      "title": "Analysis, and when to skip it",
+      "summary": "Which Phase 1 workflows a BA runs, what each produces, and when going straight to the PRD is right.",
+      "prereqs": [
+        "ba-role-in-bmad"
+      ],
+      "terms": [
+        "product brief",
+        "PRFAQ",
+        "deep recon"
+      ]
+    },
+    {
+      "id": "the-prd-workflow",
+      "area": "role-ba",
+      "tier": 9,
+      "title": "The PRD workflow",
+      "summary": "bmad-prd in depth: create, update and validate, and what each produces.",
+      "prereqs": [
+        "analysis-for-ba"
+      ],
+      "terms": [
+        "PRD",
+        "addendum",
+        "validation report"
+      ]
+    },
+    {
+      "id": "facilitated-discovery",
+      "area": "role-ba",
+      "tier": 10,
+      "title": "Facilitated discovery",
+      "summary": "The workflow structures; you supply the domain knowledge. How to answer it well.",
+      "prereqs": [
+        "the-prd-workflow"
+      ],
+      "terms": [
+        "facilitation",
+        "elicitation"
+      ]
+    },
+    {
+      "id": "what-good-looks-like",
+      "area": "role-ba",
+      "tier": 10,
+      "title": "What good looks like, from the consumer's side",
+      "summary": "PRD quality judged by what the tech lead and dev need — and validating before handing over.",
+      "prereqs": [
+        "the-prd-workflow"
+      ],
+      "terms": [
+        "acceptance criteria",
+        "out of scope",
+        "open question"
+      ]
+    },
+    {
+      "id": "ba-scope-conversation",
+      "area": "role-ba",
+      "tier": 10,
+      "title": "The scope conversation",
+      "summary": "Agreeing a small fixed scope with a client, and what to say when they want everything defined now.",
+      "prereqs": [
+        "practice-scope-stability",
+        "what-good-looks-like"
+      ],
+      "terms": [
+        "scope",
+        "rework"
+      ]
+    },
+    {
+      "id": "ba-practices-applied",
+      "area": "role-ba",
+      "tier": 10,
+      "title": "The practices in a BA's day",
+      "summary": "A fresh window per planning workflow, and where research legitimately belongs.",
+      "prereqs": [
+        "practice-fresh-context",
+        "practice-workflow-vs-research",
+        "the-prd-workflow"
+      ],
+      "terms": []
+    },
+    {
+      "id": "ba-handoff-and-after",
+      "area": "role-ba",
+      "tier": 10,
+      "title": "The handoff, and what comes after",
+      "summary": "Handing over cleanly, and what to do when a change request arrives mid-sprint.",
+      "prereqs": [
+        "ba-boundary",
+        "ba-scope-conversation"
+      ],
+      "terms": [
+        "correct-course"
+      ]
+    }
+  ]
+}

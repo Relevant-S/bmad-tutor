@@ -1,0 +1,6 @@
+# Each learner's personal memory folder (Bernard's "sanctum"). Never commit it.
+_bmad/memory/
+
+# Python
+__pycache__/
+*.pyc
