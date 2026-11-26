@@ -68,21 +68,17 @@ Then he teaches your first topic straight away.
 
 ## Your study map
 
-Say "open my map" (or accept Bernard's offer after your first session). The map is a web page with:
+`study-map/bmad-study-map.html` shows your whole plan as a map you can click through. It is built on the same map as the CCAF and medtech tutors.
 
-- **Your path** — the topics your role needs, in Bernard's order, with your status on each, the next topic and any cold checks due.
-- **Map** — all 45 topics in tiers. Tap one to see what it rests on and what it unlocks.
-- **A card per topic** — why it matters, key ideas, common mistakes, two questions to check yourself, and a small task. A card is a preview; Bernard still teaches the topic in full.
-- **Placement** — the same placement Bernard runs in chat, in your browser.
-- **Glossary** — every term, with the topic that teaches it.
+- **Study map.** "The method" sits in the middle, with five areas around it: Foundations 1 and 2 (overview level), BMad core, the developer role and the business analyst role (deep level). Open an area to see its lessons as bubbles. The ring around each bubble fills as you go: lesson read, worked cases opened, check passed. The right panel shows **your path** in Bernard's order, with a "Next" pin on the map.
+- **Each lesson** has a plain-terms summary, key points, "in your work", worked cases (the tempting move and what actually works), self-check questions, the topics to know first, and a ready prompt for Bernard.
+- **Who's who.** About 60 bubbles for BMad's agents, workflows, documents, modules, people and the AI ideas underneath, grouped by phase, with arrows for who writes, reads and runs what.
+- **BMad workflow.** The whole method as a flowchart: six stages from start to close, in four columns (client & BA, product & UX, architecture, delivery), with decisions such as "Quick Flow or full planning?" and the readiness gate. A **Table** switch shows the same stages as a table.
+- **Placement** (top bar): the same placement Bernard runs in chat, with "Not sure" as a button.
 
-In the Claude desktop app, Bernard publishes your own private copy next to the chat and refreshes it at the end of each session. Your read marks and self-checks are saved with it, and Bernard can see them. Anywhere else, open `_bmad/memory/bmad-tutor/map/bmad-study-map.html` in a browser; there your marks stay in that browser.
+**The statuses on the map come from Bernard's record.** Nothing you click on the map changes them, and a self-check passed on the map is practice, not one of his checks.
 
-**The statuses on the map always come from Bernard's record.** Nothing you click on the map changes them. To build the page yourself:
-
-```powershell
-python .claude/skills/agent-bmad-tutor/scripts/build-map.py .
-```
+In the Claude desktop app, Bernard publishes your own private copy next to the chat. Your progress is saved with it, and he writes his record of you into it at the end of each session. Anywhere else, open `study-map/bmad-study-map.html` in a browser; your progress then stays in that browser, and Bernard's record doesn't show.
 
 ## Where your progress lives
 
@@ -135,7 +131,8 @@ The script only reads your files. It never changes them.
 │   ├── checks.md              cold checks in later sessions
 │   ├── progress.md            the honest progress read
 │   ├── memory-guidance.md     how the memory folder is kept
-│   ├── study-map.md           build, publish and refresh your study map
+│   ├── study-map.md           publish, open and sync your study map
+│   ├── accuracy.md            what to check before stating it (BMad changes fast)
 │   └── reset.md               archive and start over
 ├── assets/
 │   ├── placement.md           the placement questions and rules
@@ -145,17 +142,19 @@ The script only reads your files. It never changes them.
 │   │   ├── bmad-core/           7 topics: what BMad is, the phases, the 3 practices
 │   │   ├── role-dev/            11 topics: the developer role
 │   │   └── role-ba/             9 topics: the business analyst role
-│   ├── map/
-│   │   ├── study-map.template.html   the study map page
-│   │   └── lessons/                  one learner-facing card per topic
 │   └── *-template.md          starting files for a new memory folder
 └── scripts/
     ├── init-sanctum.py        creates the memory folder
     ├── curriculum.py          reads your record: next topic, prerequisite gate, cold checks due
-    ├── build-map.py           builds your study map from the cards and your record
+    ├── build-map-artifact.py  prepares the study map for publishing next to the chat
+    ├── placement.py           reads the placement questions (shared by the map and the tests)
     ├── count_tokens.py        rough token estimate, used in a few lessons
     └── tests/                 tests for the scripts
-MAPPING.md                   what came from the CCAF tutor and the academy, and why
+study-map/
+├── bmad-study-map.html      the study map (one self-contained page)
+└── check-abbreviations.py   checks every abbreviation on the map has a tooltip
+CLAUDE.md                    notes for anyone working on the kit
+MAPPING.md                   what came from the CCAF tutor, Iris and the academy, and why
 ```
 
 ## Run the tests

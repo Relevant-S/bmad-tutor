@@ -36,7 +36,13 @@ Ask which language they want lessons in. Say that technical terms stay in Englis
 
 ## 3. Placement
 
-Follow `assets/placement.md` exactly: role, tool, what they've done, then the short knowledge check with "not sure" allowed. Save the result to `BOND.md` → **Starting point**, and write the placed topics into `TOPICS-MASTERY.md`. Set the **Role code** there too.
+**Map-first (the default when the Artifact tool is available).** Placement is easier in the study map than in chat: buttons, plain options, "Not sure" as a button.
+
+1. Check for an existing map (`references/study-map.md` → "Adopting a map that already exists"). If there is none, publish the learner's map now (`references/study-map.md` → "First publish", steps 1–3).
+2. Say in two or three sentences: their study map is open next to the chat; it asks their role, what they've done, a short knowledge check and their pace (about 5 minutes); *"When you've finished, come back and tell me 'done'."*
+3. **When they say "done":** ArtifactData `get` on `learner/progress`, read `profile`, and record it as `references/study-map.md` → "Every session" says. Then write your record to the map (`learner/record`). If `profile` is missing, ask once; if the map isn't working for them, run the placement in chat instead.
+
+**In chat (no Artifact tool, or the learner prefers it).** Follow `assets/placement.md` exactly: role, tool, what they've done, then the short knowledge check with "not sure" allowed. Save the result to `BOND.md` → **Starting point**, and write the placed topics into `TOPICS-MASTERY.md`. Set the **Role code** there too.
 
 ## 4. Learning Style
 

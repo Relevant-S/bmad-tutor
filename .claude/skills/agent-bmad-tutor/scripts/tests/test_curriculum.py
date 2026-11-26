@@ -174,6 +174,20 @@ class TestColdChecks(Base):
         self.assertEqual([d["id"] for d in json.loads(out)["cold_checks_due"]], ["llm-basics"])
 
 
+class TestRecordJson(Base):
+    def test_record_for_the_map(self):
+        self.set_role("dev")
+        self.set_row("llm-basics", "provisional", "2026-11-20", evidence="ok")
+        code, out = self.cli("record-json")
+        d = json.loads(out)
+        self.assertEqual(d["role"], "dev")
+        self.assertEqual(d["topics"]["llm-basics"], {"status": "provisional", "taught": "2026-11-20"})
+        self.assertEqual(d["topics"]["context-window"], {"status": "not-started"})
+        self.assertEqual(d["due"], ["llm-basics"])
+        self.assertEqual(d["next"], "prompt-and-system-prompt")
+        self.assertEqual(len(d["topics"]), 45)
+
+
 class TestCheck(Base):
     def test_fresh_file_fails_only_on_role(self):
         code, out = self.cli("check")

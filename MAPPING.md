@@ -1,8 +1,9 @@
 # Where Bernard came from
 
-Bernard combines two sources:
+Bernard combines three sources:
 
 - **The teaching approach** comes from Richard, a CCAF exam tutor (CCAF = Claude Certified Architect – Foundations, an Anthropic certification exam). Source: `ccaf-practice-exam/.claude/skills/agent-ccaf-tutor/`.
+- **The study map and some house rules** come from Iris, a medtech BA tutor built the same way as Richard (`medtech-ba-tutor`). Her map is Richard's map, extended with a "Who's who" view and a flowchart view.
 - **The lesson content** comes from the BMad Onboarding Academy, a set of five skills: `bma-agent-tutor` (the guide, "Orin", who places and routes but never teaches), `bma-foundations` (AI basics), `bma-bmad-core` (BMad concepts and the three core practices), `bma-role-ba` (business analyst role) and `bma-role-dev` (developer role).
 
 ## Why Bernard exists
@@ -58,8 +59,8 @@ Bernard keeps all seven.
 | Domain weights (D1 27%, D2 18%, …) and weighted exam score | **Dropped** | BMad has no exam. Order now comes from prerequisites, not weights |
 | The official exam guide as top source of truth | **Dropped** | The topic files are the source. The tutor doesn't search the web mid-lesson |
 | `QUESTION-HISTORY.md` | **Dropped** | No question bank to track. Cold checks are logged in the session log and the Last check column |
-| Study map (HTML page published next to the chat, with placement, lessons and progress) | **Kept, changed** | Added back on request. Same shape: path, lessons, placement in the browser, a shared data store Bernard reads. Three changes: (1) statuses on the map are a snapshot of Bernard's record, and nothing done on the map changes them, so the two can't drift apart; (2) the 45 lesson cards are written for the learner (the topic files are written for the tutor) and live in `assets/map/lessons/`; (3) the page is built by `scripts/build-map.py`, which reads the placement questions straight from `assets/placement.md`, so the map and Bernard always ask the same questions |
-| Decision map (exam rules as yes/no charts) | **Dropped** | Exam-specific. A BMad version ("new window or same one?", "is this a scope change?") could come later |
+| Study map (HTML page published next to the chat, with placement, lessons and progress) | **Kept, taken from Iris's version** | The same page and engine: bubbles with rings that fill (read · cases · check), a "Next" pin, your path in the right panel, Placement / Fit map / Reset progress in the top bar, and a shared database with the tutor. Content replaced with BMad: five areas, 45 lessons with worked cases and self-checks, six work settings. Changed: the path follows Bernard's order and the prerequisite gate; each lesson shows Bernard's record (status and dates) and "Know these first"; the check part of the ring also completes once Bernard has taught and checked the topic; the map's placement asks the same questions as Bernard's. A first attempt of mine with a different design was dropped |
+| Decision map (exam rules as yes/no charts) | **Replaced by Iris's flowchart view** | Exam-specific. Instead, the "BMad workflow" view (adapted from Iris's "Transplant journey") shows the whole method as a flowchart and a table |
 | `study-guide.md`, `common-traps.md`, syllabus files | **Dropped** | Exam-specific. The traps now live in each topic file's "Misconceptions to expect" |
 | `init-sanctum.py`, including `--reset` | **Kept, simplified** | Still creates the sanctum from templates. No longer copies `references/` and `scripts/` into the sanctum, and no `--refresh`: the sanctum holds only learner data, so updating the skill updates Bernard without touching progress |
 | `CAPABILITIES.md` generated from frontmatter | **Dropped** | The capability table is in `SKILL.md`. One less generated file |
@@ -86,3 +87,20 @@ Bernard keeps all seven.
 ## Not part of this work
 
 Four fixes to the academy's own `bma-bmad-core/SKILL.md` were proposed in the earlier session but not applied. They belong to the academy repository, not this one.
+
+## Iris (medtech-ba-tutor), part by part
+
+| Iris part | Kept / Changed / Dropped | Why |
+|---|---|---|
+| Study map engine, Who's who view, journey flowchart and table | **Kept** | See the study map row above. Who's who now holds BMad's agents, workflows, documents, modules, people and AI ideas. The journey became "BMad workflow": six stages, four columns, decisions and dead ends |
+| Tooltip rule and `check-abbreviations.py` | **Kept** | Every abbreviation on the map gets a plain definition on hover, checked before publishing |
+| House rules (plain language, never a bare code, check what may have changed, say when unsure, label examples) | **Kept** | In `SKILL.md`. They match the owner's own writing rules |
+| `accuracy.md` with a watch list | **Kept, rewritten for BMad** | BMad renames and retires skills, and model names change. The watch list covers deprecated skill names, the research skills, model and effort names, and the Opus/Sonnet note |
+| "Where we left off" in `MEMORY.md`, and asking before teaching | **Kept** | Better continuity: Bernard asks "last time we finished X; start Y?" before teaching |
+| Map-first placement in First Breath | **Kept** | Placement is easier with buttons than in chat |
+| `learner/practice` (quiz scores the tutor writes into the map) | **Changed** | Bernard writes `learner/record` instead: his status for every topic, the next topic and the cold checks due |
+| Two depth levels (overview and deep) | **Kept** | Foundations is the overview level; BMad core and the roles are the deep level |
+| "If the learner says 'I don't know', try one prompting question first" | **Dropped** | The owner's rule: teach directly on anything not yet taught |
+| Generated quiz bank and question history | **Dropped** | The owner asked to drop the question bank. The map's self-checks and Bernard's cold checks cover it |
+| A light prerequisite rule ("offer a 2-sentence bridge") | **Replaced** | Bernard's gate blocks the topic and names the one to teach first |
+| Interview practice, cheat sheets, sources register | **Dropped for now** | Not part of this request. Easy to add later |

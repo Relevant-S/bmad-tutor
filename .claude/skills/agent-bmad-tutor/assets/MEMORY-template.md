@@ -1,10 +1,18 @@
 # Memory
 
-_Curated long-term knowledge. Empty at birth. Loaded every session, so keep it short (under ~8 KB)._
+_Curated long-term knowledge. Loaded every session, so keep it short (under ~8 KB). Raw notes go in `sessions/`._
 
-_Per-topic status lives in `TOPICS-MASTERY.md`. Wrong ideas live in `MISCONCEPTIONS.md`. This file is for what fits nowhere else: the current plan, proven learning patterns, open questions. When the plan changes, replace it — don't stack old plans._
+_Per-topic status lives in `TOPICS-MASTERY.md`. Wrong ideas live in `MISCONCEPTIONS.md`. This file is for what fits nowhere else._
+
+## Where we left off
+
+_One line, replaced at the end of every session. E.g. "Finished `the-workflow-map` (BMad's four phases): provisional. Next: `practice-fresh-context` (a new context window per workflow). 2 cold checks due."_
+
+Not started yet.
 
 ## Current Plan
+
+_One plan, replaced when it changes._
 
 ## Open Questions
 

@@ -21,6 +21,7 @@ Commands (all print JSON, except `list`):
   can-fix TOPIC     Exit 0 only if TOPIC may be marked `fixed` today.
   check             Lint the mastery file. Exit 1 if anything is wrong.
   list [--area A]   Plain-text table of topics and statuses.
+  record-json       The learner/record document for the study map (one line of JSON).
 
 Statuses:
   not-started   never taught, never asked in placement
@@ -351,6 +352,29 @@ def cmd_check(c: Ctx) -> int:
     return 0
 
 
+def cmd_record_json(c: Ctx) -> int:
+    """The learner/record document for the study map: Bernard writes it with ArtifactData."""
+    topics = {}
+    for tid in c.cur["by_id"]:
+        row = c.m["rows"].get(tid) or {}
+        entry = {"status": c.status_of(tid)}
+        if row.get("taught"):
+            entry["taught"] = row["taught"].isoformat()
+        if row.get("last_check"):
+            entry["lastCheck"] = row["last_check"].isoformat()
+        topics[tid] = entry
+    nxt = compute_next(c)["next"]
+    out = {
+        "role": c.role if c.role in ROLES else None,
+        "topics": topics,
+        "next": nxt["id"] if nxt else None,
+        "due": [d["id"] for d in c.due()],
+        "updatedAt": c.today.isoformat(),
+    }
+    print(json.dumps(out, ensure_ascii=False))
+    return 0
+
+
 def cmd_list(c: Ctx, area: str | None) -> int:
     print(f"{'tier':<5}{'area':<12}{'topic':<34}{'status':<13}role")
     for t in c.cur["topics"]:
@@ -376,6 +400,7 @@ def main(argv: list[str] | None = None) -> int:
     f = sub.add_parser("can-fix"); f.add_argument("topic")
     sub.add_parser("check")
     lst = sub.add_parser("list"); lst.add_argument("--area")
+    sub.add_parser("record-json")
     args = ap.parse_args(argv)
     try:
         c = Ctx(args)
@@ -397,6 +422,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_check(c)
     if args.cmd == "list":
         return cmd_list(c, args.area)
+    if args.cmd == "record-json":
+        return cmd_record_json(c)
     return 2
 
 
