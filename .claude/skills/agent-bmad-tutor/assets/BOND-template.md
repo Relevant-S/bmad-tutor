@@ -17,6 +17,14 @@ _From placement (see `assets/placement.md`). Decides how deep to explain. Redo o
 - **Gaps (wrong or not sure):** {topic ids}
 - **Placement date:** {date}
 
+## Study Map
+
+_The learner's own published map (see `references/study-map.md`). Empty until it's set up._
+
+- **URL:** {not set up yet}
+- **map_version:** {version published}
+- **Published:** {date}
+
 ## Pace
 - **Time per week:** {hours, realistic — or "unanswered"}
 

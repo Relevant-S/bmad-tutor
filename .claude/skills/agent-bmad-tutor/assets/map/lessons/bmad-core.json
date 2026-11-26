@@ -1,0 +1,326 @@
+{
+  "area": "bmad-core",
+  "topics": [
+    {
+      "id": "what-is-bmad",
+      "oneLine": "BMad does not make the model smarter. It gives the work structure: roles, handoffs, memory in files, and quality checks.",
+      "why": "Someone spends two hours with an AI on a feature. The next day they cannot reproduce a single decision. The model did not fail — nothing was written down anywhere.",
+      "keyIdeas": [
+        "BMad (Build More Architect Dreams) is structure, not intelligence. It decides what goes into the context window, in what order, and where the output lands.",
+        "It supplies four things most AI work lacks: roles (who owns which thinking), handoffs (what moves between stages, in writing), memory (state kept in files, not the chat) and quality gates (checks before moving on).",
+        "Almost everything BMad ships is a workflow (a fixed sequence of steps). The right order for a PRD or a code review is known, so a fixed order beats improvising.",
+        "The workflows ask you questions and push back. They draw out your thinking instead of replacing it."
+      ],
+      "watchOut": [
+        {
+          "wrong": "“BMad is a prompt library.”",
+          "right": "The workflows ask more than they answer. The value is the sequence and the documents they produce, not the wording."
+        },
+        {
+          "wrong": "“A better model would make this unnecessary.”",
+          "right": "A better model still starts each session knowing nothing about your project. More capability does not change that."
+        }
+      ],
+      "selfCheck": [
+        {
+          "q": "BMad does not make the model smarter. So what does it actually do?",
+          "good": "It adds structure: roles, written handoffs, memory in files, and quality gates. Not better prompts — the workflows mostly ask you questions."
+        },
+        {
+          "q": "What makes a document an artifact, and not just documentation?",
+          "good": "A later stage reads it and works from it. It is the handoff and the memory, not a write-up made after the fact."
+        }
+      ],
+      "tryIt": "Pick a project you worked on. For each of the four things — roles, handoffs, memory, quality gates — say where it was missing. Most people find two were absent and nobody noticed.",
+      "terms": [
+        {
+          "term": "BMad Method",
+          "gloss": "A method that adds structure to AI-assisted delivery: roles, handoffs, file-based memory and quality gates."
+        },
+        {
+          "term": "module",
+          "gloss": "A bundle of related skills. `bmm` is the core method, `bmb` builds custom ones, `tea` covers test architecture."
+        },
+        {
+          "term": "artifact",
+          "gloss": "A document one workflow produces and a later workflow reads, such as the PRD or a story file."
+        }
+      ]
+    },
+    {
+      "id": "bmad-layout-and-help",
+      "oneLine": "When you do not know what to do next in a BMad project, run `bmad-help`.",
+      "why": "You join a team that uses BMad. You open the project and see two folders, some config, and dozens of skills starting with `bmad-`. Where do you start? The answer is one command.",
+      "keyIdeas": [
+        "`bmad-help` checks what is installed and what has been done, then tells you what to do next. You can ask it real questions, like “I just finished the architecture, what next?”",
+        "It is not a beginner’s crutch. It adapts to the installed modules, so it stays useful long after you know the map.",
+        "The `_bmad/` folder holds the framework: skills, config, memory. The `_bmad-output/` folder holds your work: PRDs, architecture, stories. The split lets each change without touching the other.",
+        "`project-context.md` holds the rules every agent should follow on this project — stack, naming, code style. It is the place for a lasting rule. You can write it or generate it with `bmad-generate-project-context`."
+      ],
+      "watchOut": [
+        {
+          "wrong": "“`bmad-help` is for beginners.”",
+          "right": "It knows what is installed and what stage the project is at. That is more than anyone holds in their head."
+        },
+        {
+          "wrong": "“I should read all the skills to learn the system.”",
+          "right": "Skills load only when needed. Load what you need, when you need it."
+        },
+        {
+          "wrong": "“`project-context.md` is a readme.”",
+          "right": "A readme is for people. This file is loaded into the agent’s context and shapes what it does."
+        }
+      ],
+      "selfCheck": [
+        {
+          "q": "You are three days into a project and unsure what comes next. What do you do?",
+          "good": "Run `bmad-help` with a real question about where you are. This answer should be automatic."
+        },
+        {
+          "q": "Where does a rule like “we always use snake_case for database columns” belong?",
+          "good": "In `project-context.md`, not in a chat message you repeat each time."
+        }
+      ],
+      "tryIt": "Run `bmad-help` with a question about your real situation. Then find one skill in the list you would not have guessed existed.",
+      "terms": [
+        {
+          "term": "bmad-help",
+          "gloss": "The skill that looks at your project’s state and tells you what to do next."
+        },
+        {
+          "term": "project-context.md",
+          "gloss": "A file of project rules (stack, naming, style) loaded into every agent’s context."
+        }
+      ]
+    },
+    {
+      "id": "the-workflow-map",
+      "oneLine": "Four phases, each producing the document the next phase works from.",
+      "why": "A developer gets a one-page brief and asks what happens when a payment fails. Nobody knows. Two weeks later the answer changes the data model. It should have been caught at a stage that did not exist.",
+      "keyIdeas": [
+        "Phase 1, Analysis, is optional: explore the problem, for example with `bmad-brainstorming` or `bmad-product-brief`. Phase 2, Planning: `bmad-prd` writes the PRD (the requirements document everything later reads).",
+        "Phase 3, Solutioning: `bmad-architecture` makes technical decisions, `bmad-create-epics-and-stories` splits the work, and `bmad-check-implementation-readiness` gives PASS, CONCERNS or FAIL before coding.",
+        "Stories come after architecture on purpose. Database and API decisions decide how the work splits. Stories written first get re-cut once the architecture lands.",
+        "Phase 4, Implementation: per story, `bmad-create-story` → `bmad-dev-story` → `bmad-code-review`. `bmad-correct-course` handles big mid-sprint change.",
+        "Quick Flow (`bmad-quick-dev`, `bmad-dev-auto`) skips phases 1–3 for small, well-understood work. Full planning for a one-line fix is its own failure."
+      ],
+      "watchOut": [
+        {
+          "wrong": "“You must run every phase.”",
+          "right": "Phase 1 is optional and Quick Flow skips three phases. Scaling to the job is by design."
+        },
+        {
+          "wrong": "“The PRD is a formality.”",
+          "right": "Every later phase reads it. A vague PRD gives a vague architecture and stories that miss."
+        },
+        {
+          "wrong": "“I only need my own phase.”",
+          "right": "A developer works from every earlier document. The chain is the point."
+        }
+      ],
+      "selfCheck": [
+        {
+          "q": "Why are stories created after the architecture, not before?",
+          "good": "Technical decisions decide how the work splits. Stories written first have to be re-cut."
+        },
+        {
+          "q": "When is Quick Flow right, and when is it a shortcut you pay for?",
+          "good": "Right for small, well-understood work. Costly when the requirements are genuinely unclear."
+        }
+      ],
+      "tryIt": "Take a feature you shipped and place it on the map. What existed for each phase? What was skipped? Where did the pain land? It usually traces to a skipped phase.",
+      "terms": [
+        {
+          "term": "phase",
+          "gloss": "One of four stages — Analysis, Planning, Solutioning, Implementation — each producing documents for the next."
+        },
+        {
+          "term": "PRD",
+          "gloss": "Product requirements document: what to build and for whom. Every later phase reads it."
+        },
+        {
+          "term": "epic",
+          "gloss": "A body of related work."
+        },
+        {
+          "term": "story",
+          "gloss": "One slice of work small enough to implement on its own."
+        },
+        {
+          "term": "sprint",
+          "gloss": "The stretch of implementation where stories are built one at a time and tracked."
+        }
+      ]
+    },
+    {
+      "id": "practice-fresh-context",
+      "oneLine": "Start every workflow in a brand-new context window — never a compacted one.",
+      "why": "You finish `bmad-create-story`. The context is long, so you run `/compact` and start `bmad-dev-story` in the same session. It looks tidy. It quietly degrades the sprint.",
+      "keyIdeas": [
+        "The mechanism: `/compact` (the command that replaces the chat with a summary) is lossy. Conclusions survive. Reasoning, rejected options and a constraint said once do not — and nothing marks what was dropped.",
+        "So the next workflow starts from a paraphrase of the last session, not from the story file. It cannot tell it is a paraphrase. It also inherits leftover threads and abandoned ideas, and those steer it.",
+        "The rule follows: every workflow starts in a new window. Not a compacted one — a new one. BMad’s own docs say the same.",
+        "It costs almost nothing, because BMad’s memory lives in files — the PRD, the architecture, the story file. A new window reads them and has what it needs.",
+        "If the window fills during one workflow, the workflow is too big or you drifted. Do not compact."
+      ],
+      "watchOut": [
+        {
+          "wrong": "“Compaction is fine between workflows, just not inside one.”",
+          "right": "Between workflows is exactly the case that goes wrong. Start a new window."
+        },
+        {
+          "wrong": "“Starting fresh means losing my work.”",
+          "right": "The work is in files. Only the chat is dropped, and the chat was never the deliverable."
+        }
+      ],
+      "selfCheck": [
+        {
+          "q": "After a `/compact`, what does the next workflow actually receive, and what can it tell about it?",
+          "good": "A summary of the previous session. It has no way to know what was left out."
+        },
+        {
+          "q": "Why does a completely fresh window cost you almost nothing?",
+          "good": "The state is in files, and a new window reads them."
+        }
+      ],
+      "tryIt": "Think of your last long AI session. Find the point where one job ended and another began. What was still in the window then that the next job did not need?",
+      "terms": [
+        {
+          "term": "compaction",
+          "gloss": "Replacing the conversation with a summary of it to free space. It loses detail without saying what."
+        }
+      ]
+    },
+    {
+      "id": "practice-workflow-vs-research",
+      "oneLine": "Keep workflows and research apart — and research after a workflow has run, not before.",
+      "why": "You are running `bmad-prd`. It asks about competitor pricing, so you have the agent look it up and the answer goes into the PRD. Helpful — and still wrong. The research is not the problem.",
+      "keyIdeas": [
+        "The mechanism: research inside a workflow fills its window with search results and dead ends it did not need. The finding enters the document unreviewed. And the run no longer repeats — it depends on what a search returned that day.",
+        "So BMad keeps two modes. Workflow mode is strictly linear and does only what it is defined to do. Research mode is open-ended, using skills like `bmad-domain-research` or `bmad-market-research`.",
+        "Why research comes after: before any workflow runs, you do not know what you need, so research is unbounded. A workflow run shows you the exact gaps. Then research is a targeted question with a clear use.",
+        "The rule: when a workflow asks something you cannot answer, record it as an open question and keep going. Research it separately, then return with `bmad-prd`’s update mode."
+      ],
+      "watchOut": [
+        {
+          "wrong": "“Research first, so planning is well-informed.”",
+          "right": "Research before a workflow has no target. It produces volume, not answers."
+        },
+        {
+          "wrong": "“No research at all in BMad.”",
+          "right": "Research has its own workflows. The rules are about where and when."
+        }
+      ],
+      "selfCheck": [
+        {
+          "q": "The research in the story above was useful and accurate. Name two things that still went wrong.",
+          "good": "Any two of: the window filled with material it did not need; the finding entered the PRD unreviewed; the run is no longer repeatable."
+        },
+        {
+          "q": "Why research after a workflow rather than before?",
+          "good": "The workflow shows what you actually need, so research is targeted and its output has a reader."
+        }
+      ],
+      "tryIt": "Take a planning chat you had with an AI. Split it into workflow and research parts. Where did they tangle? Was the research ever written down?",
+      "terms": [
+        {
+          "term": "workflow mode",
+          "gloss": "Running a workflow strictly in its defined order, doing only what it is meant to do."
+        },
+        {
+          "term": "research mode",
+          "gloss": "Open-ended finding-out, done in separate research workflows, after a workflow has shown the gaps."
+        }
+      ]
+    },
+    {
+      "id": "practice-scope-stability",
+      "oneLine": "Once sprint development starts, the PRD should essentially never change — because every change spreads.",
+      "why": "Three weeks into building, a client asks for one extra form field, also shown on the summary screen. Ten minutes of work, it seems. It is not — and seeing why is the lesson.",
+      "keyIdeas": [
+        "The mechanism: one requirement lives in many documents. The PRD states it, the architecture assumes it, a story implements it, tests check it. A change touches all of them.",
+        "Any document the change does not reach is now quietly wrong. A stale document is worse than none, because people and agents still trust it and nothing flags it.",
+        "Changes compound. Documents stop being trusted, work moves back into chat, and the plan stops being the plan. Ten small changes are not ten times one.",
+        "The rule follows: after planning, keep the PRD fixed. Agree a small, fixed scope with the client rather than a full scope revised weekly.",
+        "When change truly must land, such as a legal requirement, use `bmad-correct-course`. Change is a workflow with a cost, not a quick edit."
+      ],
+      "watchOut": [
+        {
+          "wrong": "“Scope stability means refusing all change.”",
+          "right": "It means change is deliberate and costed, through `bmad-correct-course`. Refusing a legal requirement is not discipline."
+        },
+        {
+          "wrong": "“It’s only expensive if it changes the architecture.”",
+          "right": "The stale documents are the cost even when the code is trivial."
+        },
+        {
+          "wrong": "“We can update the PRD later.”",
+          "right": "Later is when someone has already built from the stale version."
+        }
+      ],
+      "selfCheck": [
+        {
+          "q": "Why is a stale document worse than a missing one?",
+          "good": "People and agents still trust it, and nothing marks it as wrong."
+        },
+        {
+          "q": "A client wants the full project defined now, adjusting as you go. What do you argue for, and why?",
+          "good": "A small fixed scope, argued from compounding rework — not from “that’s how BMad works”."
+        }
+      ],
+      "tryIt": "Recall a project where scope kept moving. What would a smaller fixed scope have delivered in the same time? Write the exact sentence you would say to the client to propose it.",
+      "terms": [
+        {
+          "term": "scope",
+          "gloss": "What the project has agreed to build."
+        },
+        {
+          "term": "correct-course",
+          "gloss": "`bmad-correct-course`: the workflow for a significant mid-sprint change — assess impact, update what must change, re-sequence."
+        },
+        {
+          "term": "rework",
+          "gloss": "Redoing work because a change made earlier documents, stories or code wrong."
+        }
+      ]
+    },
+    {
+      "id": "anti-patterns",
+      "oneLine": "Five named mistakes, each disguised as something good, so you can catch yourself in the moment.",
+      "why": "Everyone who made these mistakes knew the rule that prevents them. Each one arrives looking efficient, helpful or accommodating. Knowing a rule and catching yourself breaking it are different skills.",
+      "keyIdeas": [
+        "The `/compact` shortcut: compacting between workflows in one window. Disguised as tidiness. The next workflow starts from a paraphrase and inherits old debris.",
+        "The researching workflow: sending a workflow off to look something up. Disguised as helpfulness. Unreviewed material enters the document and the run will not repeat.",
+        "The churning PRD: small mid-sprint changes, each reasonable. Disguised as responsiveness. Stale documents pile up until the plan is no longer the plan.",
+        "The marathon session: hours in one window across several jobs. Disguised as momentum. Quality slides, and from inside it feels the same.",
+        "The self-reviewing model: the model that wrote the code reviews it. Disguised as thoroughness. Shared assumptions mean shared blind spots."
+      ],
+      "watchOut": [
+        {
+          "wrong": "“I know the rules, so I won’t do these.”",
+          "right": "Everyone who did them knew the rules. The disguise is how they get through."
+        },
+        {
+          "wrong": "“The marathon session is fine if the work is going well.”",
+          "right": "Going well is how a degrading window feels from inside."
+        },
+        {
+          "wrong": "“I’ll spot these in code review.”",
+          "right": "Four of the five happen before any code exists."
+        }
+      ],
+      "selfCheck": [
+        {
+          "q": "Name three of the five mistakes and what each is disguised as.",
+          "good": "The disguise, not just the rule. The disguise is what makes it recognisable in the moment."
+        },
+        {
+          "q": "You are about to run `/compact` between two workflows, on a deadline. What do you do?",
+          "good": "Open a new window. The state is in files, so it costs almost nothing."
+        }
+      ],
+      "tryIt": "Write down the one mistake you are most likely to make, and one concrete signal that would catch you. “When the context bar passes two-thirds” is a signal. “Be more careful” is not.",
+      "terms": []
+    }
+  ]
+}

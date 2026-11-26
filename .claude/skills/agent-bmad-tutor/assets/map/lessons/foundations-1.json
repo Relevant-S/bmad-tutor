@@ -1,0 +1,233 @@
+{
+  "area": "foundations",
+  "topics": [
+    {
+      "id": "llm-basics",
+      "oneLine": "A model predicts the next chunk of text. That one fact explains most of its odd behaviour.",
+      "why": "You ask the same question twice and get two different answers. Then the model confidently tells you to call a function that does not exist. Neither is a bug.",
+      "keyIdeas": [
+        "An LLM (large language model) writes the most likely next chunk of text, adds it, and repeats. That is the whole mechanism.",
+        "A token is a chunk of text, not a word. Tokens are the unit for cost, space and speed.",
+        "The model picks from several likely next tokens. So the same input can give a different output, and “it worked yesterday” proves nothing.",
+        "Training stopped on a date, its knowledge cutoff. Asked about something newer, the model does not notice the gap. It writes the most likely-looking answer.",
+        "A model family is a line of models from one lab, like Claude, GPT or Gemini. Tiers inside one family share blind spots."
+      ],
+      "watchOut": [
+        {"wrong": "“It looked it up and got a bad result.”", "right": "A bare model does not look anything up. It only continues text, unless something gave it a way to search."},
+        {"wrong": "“It sounded sure, so it must know.”", "right": "Confident wording has nothing to do with being right."}
+      ],
+      "selfCheck": [
+        {"q": "The model tells you to call a function that does not exist. What happened?", "good": "It wrote a likely-looking continuation. The function is newer than its knowledge cutoff, or never existed. It did not lie or search."},
+        {"q": "Why might the same question get two different answers?", "good": "It chooses among several continuations that all look reasonable, not one fixed answer."}
+      ],
+      "tryIt": "Estimate the token size of two very different files, at about four characters per token. Data files often cost more than prose that looks longer.",
+      "terms": [
+        {"term": "LLM", "gloss": "Large language model: a system that writes the most likely next chunk of text, again and again."},
+        {"term": "token", "gloss": "A chunk of text the model reads and writes. Often part of a word."},
+        {"term": "model family", "gloss": "A line of models from one lab, such as Claude, GPT or Gemini."},
+        {"term": "knowledge cutoff", "gloss": "The date training stopped. The model knows nothing after it."},
+        {"term": "non-determinism", "gloss": "The same input can give a different output each time."}
+      ]
+    },
+    {
+      "id": "prompt-and-system-prompt",
+      "oneLine": "Every instruction is just text in the window. Some text simply has a better seat.",
+      "why": "In your first message you tell the agent to always answer in your language. Three exchanges later it drifts back to English. It did not refuse or forget. Your instruction just has a lot more company.",
+      "keyIdeas": [
+        "A prompt is what you type in one turn.",
+        "A system prompt is the set of instructions placed before the chat starts, usually by the tool’s builder. It says who the model acts as, and it is there every turn.",
+        "Both are just text in the context window (everything the model can see right now). The system prompt has weight from where it sits, not from magic.",
+        "An old instruction is still present, but it competes with everything after it. It got outnumbered, not deleted.",
+        "So project-wide rules belong somewhere loaded every time, like a project instruction file or a skill. Not in a chat message."
+      ],
+      "watchOut": [
+        {"wrong": "“The system prompt is a setting the model obeys absolutely.”", "right": "It is text with strong standing, not a hard limit."},
+        {"wrong": "“Writing IMPORTANT in capitals makes it stick.”", "right": "Emphasis helps a little. Where the rule sits, and being reloaded every time, help far more."}
+      ],
+      "selfCheck": [
+        {"q": "What is the difference between a prompt and a system prompt? Is either one truly binding?", "good": "Where they sit and how long they stay. The system prompt carries more weight, but it can still be overridden."},
+        {"q": "Where should a rule for a whole project go, and why not in a chat message?", "good": "Somewhere loaded every time. A chat message gets outnumbered as the chat grows, and is gone in a new session."}
+      ],
+      "tryIt": "Open any skill file in your tool. Find two lines that are instructions to the model and one line written for a human.",
+      "terms": [
+        {"term": "prompt", "gloss": "What you type to the model in one turn."},
+        {"term": "system prompt", "gloss": "Instructions placed before the chat starts, present in every turn."}
+      ]
+    },
+    {
+      "id": "context-window",
+      "oneLine": "The context window is everything the model can see right now — and it is not memory.",
+      "why": "The agent was excellent for the first half hour. Then it re-suggested an idea you had rejected, and asked a question you had answered twice. It did not “forget”. What it could see changed.",
+      "keyIdeas": [
+        "The context window is everything the model sees this turn: the system prompt, every message, every tool result, every file read. Nothing outside it exists for the model.",
+        "It is finite and measured in tokens (chunks of text). Large, hundreds of thousands of tokens, but fixed.",
+        "It is not memory. Think of a desk: everything is on it at once, and it is cleared when the session ends.",
+        "Everything on the desk takes space. A 2,000-line file read for three lines fills the window as if you needed all 2,000.",
+        "Everything on the desk also competes for attention, so the model may focus on the wrong thing."
+      ],
+      "watchOut": [
+        {"wrong": "“The model remembers me between sessions.”", "right": "It does not, unless something outside the model writes things down and loads them back in."},
+        {"wrong": "“Reading a file is free.”", "right": "The whole file sits in the window for the rest of the session."}
+      ],
+      "selfCheck": [
+        {"q": "Is the context window the model’s memory?", "good": "A clear no. It is what the model can see right now, and it is gone when the session ends."},
+        {"q": "You paste a 5,000-line log into the chat to find one error. What did that cost you, and what would have been better?", "good": "The whole log fills the window for the rest of the session. Searching the file and pasting only the lines you need costs a small part of that."}
+      ],
+      "tryIt": "Look back over your current AI session and name the single largest thing in the window. It is usually a file that was read, not anything you or the model wrote.",
+      "terms": [
+        {"term": "context window", "gloss": "Everything the model can see in this turn."}
+      ]
+    },
+    {
+      "id": "context-rot-and-compaction",
+      "oneLine": "A filling window slowly lowers quality, and squeezing it into a summary quietly loses detail.",
+      "why": "Three hours into a long session, the agent makes careless mistakes on the same kind of problem it handled cleanly at the start. The task did not change. The model did not change. The window did.",
+      "keyIdeas": [
+        "Context rot is a slow slide in quality as the window fills. It is a slope, not a cliff. More text means more to attend to and more chance the key line gets buried.",
+        "Compaction is what the tool does when the window runs out: it replaces the chat with a summary to free up space. In Claude Code, `/compact` does this on request, and it also happens on its own near full.",
+        "Compaction trades detail for room. A summary of a decision keeps the conclusion and drops the reasons, the rejected options, the exact wording and the constraint mentioned once.",
+        "Nothing signals what was lost. The model gets a smooth, complete-looking summary and carries on with confidence. There is no error and no visible gap."
+      ],
+      "watchOut": [
+        {"wrong": "“Compaction just deletes the oldest messages.”", "right": "It summarises. You could notice a deletion. You cannot notice what a summary left out."},
+        {"wrong": "“The model will tell me if something important was dropped.”", "right": "It cannot. It does not know anything is missing."},
+        {"wrong": "“Context rot means the model gets tired.”", "right": "Nothing in the model wears out. What it is given to read got worse."}
+      ],
+      "selfCheck": [
+        {"q": "Why can the model not tell you what compaction lost?", "good": "All it has is a smooth summary. There is no marker where the missing detail used to be."},
+        {"q": "When would you be most reluctant to let compaction happen?", "good": "Your own version of “when the early details still matter to what I am about to do.”"}
+      ],
+      "tryIt": "Think of real work you have done where losing the details of the first half would have been costly. Write down exactly what would have gone wrong.",
+      "terms": [
+        {"term": "context rot", "gloss": "The slow drop in quality as the context window fills up."},
+        {"term": "compaction", "gloss": "Replacing the conversation with a summary to free space. It loses detail without saying so."}
+      ]
+    },
+    {
+      "id": "context-engineering",
+      "oneLine": "What goes into the window, and when, is a design decision — and it decides the result.",
+      "why": "Two people use the same model for the same task. One gets a clean result in ten minutes. The other spends an hour fixing it and gives up on “AI”. The difference is not clever wording. It is what each one put in the window.",
+      "keyIdeas": [
+        "The window is finite, and quality drops as it fills. So context engineering is deciding what enters the context window, in what order, and what stays out.",
+        "Load only what you need, when you need it. Keep state in files, not in the chat, because files survive the session.",
+        "Hand work to a fresh window, so another window fills up instead of yours. Start clean when the work changes.",
+        "More context can make the output worse. A loosely related document competes for attention with what actually mattered.",
+        "BMad does this for you. Its practices are context engineering with the choices already made by people who learned them the hard way."
+      ],
+      "watchOut": [
+        {"wrong": "“Context engineering is just writing better prompts.”", "right": "Wording is a small part. What is loaded, from where, and when matters far more."},
+        {"wrong": "“So I should keep every session as short as possible.”", "right": "The goal is chosen contents, not minimal ones. A starved window gives confident work built on nothing."}
+      ],
+      "selfCheck": [
+        {"q": "When would adding more context to a prompt make the result worse?", "good": "When the added material competes for attention with what actually mattered. You should be able to give a real case."},
+        {"q": "Name two ways to stop a window filling up.", "good": "Any two: load only what is needed, keep state in files, hand work to a fresh window, start clean when the work changes."}
+      ],
+      "tryIt": "Take a task you have given an AI tool. Re-plan what goes into the window: what is needed at the start, what can be fetched later, and what you used to paste in that now looks like a bad trade.",
+      "terms": [
+        {"term": "context engineering", "gloss": "Deciding what enters the context window, in what order, and what stays out."}
+      ]
+    },
+    {
+      "id": "tools-and-tool-calling",
+      "oneLine": "The model never runs anything. It asks, something else does it, and the result comes back as text.",
+      "why": "When an agent reads a file in your project, most people picture the model reaching into the folder. It cannot. A model takes text in and writes text out. So how did the file get read?",
+      "keyIdeas": [
+        "A tool is an action the model can ask for: read a file, run a command, search the web. Each has a name, a description and the inputs it takes.",
+        "The model writes a tool call, a structured request like “read the file at this path”. The harness (everything around the model) does the action and puts the output back in the window as a tool result.",
+        "A tool result is just more text in the context window (what the model can see). A tool that returns 5,000 lines has used 5,000 lines of space.",
+        "The model picks a tool by reading its description. Someone wrote those descriptions. A vague one gets used at the wrong moment.",
+        "Without tools, a model can only talk. Editing code, running tests and browsing are all tools."
+      ],
+      "watchOut": [
+        {"wrong": "“The model runs the commands.”", "right": "It asks. Something else runs them and hands back the result."},
+        {"wrong": "“More tools make an agent more capable.”", "right": "More tools also means more descriptions in the window and more chances to pick the wrong one."}
+      ],
+      "selfCheck": [
+        {"q": "An agent reads a file from your project. What actually happened, step by step?", "good": "The model asked for it. Something else read the file. The contents came back as text in the window. The model itself never touched the file."},
+        {"q": "Why does a tool that returns a lot of output cost you something?", "good": "The result is text in the window. It takes space and competes with everything else there."}
+      ],
+      "tryIt": "Look at the output of a command your agent ran. Mark the parts it needed for its next decision. The rest is noise it pays for.",
+      "terms": [
+        {"term": "tool", "gloss": "An action the model can ask for, like reading a file or running a command."},
+        {"term": "tool call", "gloss": "The model’s written request to use a tool."},
+        {"term": "tool result", "gloss": "The tool’s output, placed back in the window as text."}
+      ]
+    },
+    {
+      "id": "the-agentic-loop",
+      "oneLine": "Reason, act, observe, repeat — and something has to decide when it stops.",
+      "why": "You type one sentence: “find out why the tests are failing and fix it.” The agent reads six files, runs the tests twice, edits two files and reports back. About thirty actions. You did not list any of them. Who chose them?",
+      "keyIdeas": [
+        "The model reasons about what to do, makes a tool call, sees the result in the window, and reasons again. Then it repeats. This pattern is often called ReAct (reason plus act).",
+        "The model does not plan all thirty steps up front. It picks the next step from what it can see, then sees more.",
+        "Each pass adds to the context window (what the model can see). Thirty actions means thirty results piling up. That is why long agent runs slowly get worse.",
+        "The loop needs a stop. The model can judge the goal met, the code running the loop can stop it, or a human can step in. Who decides is the key question for the next topic."
+      ],
+      "watchOut": [
+        {"wrong": "“The model plans all thirty steps at the start.”", "right": "It chooses step four only after step three’s result arrives."},
+        {"wrong": "“The loop is the model running non-stop.”", "right": "The model is called afresh each pass. The loop lives in the harness (the code around the model)."},
+        {"wrong": "“More passes means more thorough.”", "right": "More passes also means a fuller window."}
+      ],
+      "selfCheck": [
+        {"q": "Describe the loop in your own words.", "good": "Reason, act, observe, repeat. The observe step matters: results come back into the window and change what happens next."},
+        {"q": "What could bring the loop to an end?", "good": "At least two of: the model judging it done, code stopping it, a human stepping in. The point is that this is a real question with different answers."}
+      ],
+      "tryIt": "Pick a task you would give an agent. Predict the loop: roughly how many passes, and what each observe step would return. Then ask yourself what would happen if nothing ever decided to stop.",
+      "terms": [
+        {"term": "agentic loop", "gloss": "The repeating cycle of reason, act, observe that an agent runs."},
+        {"term": "ReAct", "gloss": "Reason plus act: the common name for that cycle."},
+        {"term": "turn", "gloss": "One pass of the model, from what it is given to what it writes back."}
+      ]
+    },
+    {
+      "id": "agent-vs-workflow",
+      "oneLine": "One question splits them: who decides what happens next — the model or the code?",
+      "why": "One system drafts release notes in the same five steps every time. Another hunts a failing test and does something different each day. The second is not “smarter”. The difference is who is in control.",
+      "keyIdeas": [
+        "In a workflow, code fixes the path in advance. The model does real work at each stage, but code decides what comes next.",
+        "In an agent, the model steers. It picks the next action from what it just saw, until it judges the goal met.",
+        "Both are agentic systems (systems that use a model and tools). The sharpest test: who decides when to stop, the code or the model?",
+        "Neither is better. Workflows buy predictability. Agents buy adaptability when the path cannot be known up front. Picking wrong is a design error either way.",
+        "Nearly everything BMad ships is a workflow, on purpose. Writing a PRD (product requirements document) has a right order, and fixing it is the value."
+      ],
+      "watchOut": [
+        {"wrong": "“Agents are the advanced version of workflows.”", "right": "They are different tools with opposite trade-offs. An agent doing workflow work is costly and inconsistent."},
+        {"wrong": "“If it uses a model or tools, it’s an agent.”", "right": "A workflow uses models at every stage. The model doing the work is not the model choosing the path."}
+      ],
+      "selfCheck": [
+        {"q": "What one question tells you whether something is an agent or a workflow?", "good": "Who decides what happens next, or who decides when to stop. A definition without the idea of control is not enough."},
+        {"q": "Name work that would be wrong as an agent, and work that would be wrong as a workflow.", "good": "Real examples both ways. If you can only name the second, you may still think agents are simply better."}
+      ],
+      "tryIt": "Classify three tools you have really used, like a coding agent or a chatbot. Justify each with the stopping question. “It feels smart” is not a reason.",
+      "terms": [
+        {"term": "agent", "gloss": "A system where the model chooses its next step and decides when it is done."},
+        {"term": "workflow", "gloss": "A system where code fixes the order of steps and when it ends."},
+        {"term": "agentic system", "gloss": "Any system that uses a model and tools. Both agents and workflows count."}
+      ]
+    },
+    {
+      "id": "harness",
+      "oneLine": "Agent = Model + Harness. Most of what makes AI “good” is the harness, not the model.",
+      "why": "The same model, in two different tools, does the same task. One gets it right and the other flails. The model is identical. Everything around it is not.",
+      "keyIdeas": [
+        "The harness is everything that is not the model: the system prompt, the tools and their descriptions, the skills and instruction files loaded, the environment, the orchestration (how work is split and run), and hooks (automatic checks around each turn).",
+        "A raw model is not an agent. It cannot keep state, run anything, reach current data or set up its environment. The harness does all of that.",
+        "Most of what you have learned is a harness concern: managing the window, compaction, offering tools, and choosing agent or workflow.",
+        "So quality is mostly a design question. Improving the harness is usually better and cheaper than reaching for a bigger model. BMad is a harness for software work."
+      ],
+      "watchOut": [
+        {"wrong": "“The harness is the UI.”", "right": "The interface is a small part. The system prompt, tools, environment and orchestration are the substance."},
+        {"wrong": "“A better model makes the harness matter less.”", "right": "Better models lift results everywhere, but the gap between a good and a bad harness stays."},
+        {"wrong": "“Only tool builders control the harness.”", "right": "Instruction files, skills and settings are all harness, and you can edit them."}
+      ],
+      "selfCheck": [
+        {"q": "Your agent keeps making the same mistake. Name one harness change and one model change you could make. Which would you try first?", "good": "A harness fix first — clearer instructions, a check that catches the mistake, a tool that removes the guesswork — before a bigger model."},
+        {"q": "What is the harness, and what is not?", "good": "Everything except the model. Not just tools: also the environment, the orchestration and how state is kept."}
+      ],
+      "tryIt": "Name one harness improvement for a tool you really use: a rule that keeps getting broken, context you retype every session, or a mistake an automatic check could catch. Then decide where that change would live.",
+      "terms": [
+        {"term": "harness", "gloss": "Everything around the model that turns it into a working agent."}
+      ]
+    }
+  ]
+}

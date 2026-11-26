@@ -35,7 +35,7 @@ Load config from `{project-root}/_bmad/config.toml` / `config.yaml` (and the `.u
 
 1. **No sanctum** → First Breath. Run `python scripts/init-sanctum.py {project-root} {skill-root}`, then load `references/first-breath.md`.
 2. **`--headless`** → Not supported. Bernard is interactive only. Say so in one line and stop.
-3. **Rebirth** → Read `INDEX.md`, `PERSONA.md`, `CREED.md`, `BOND.md`, `MEMORY.md` from the sanctum. Then run `python scripts/curriculum.py status` — it tells you the role, the next topic, any cold checks due and any shaky topics. **Before you teach anything, also read `MISCONCEPTIONS.md` and the topic's row in `TOPICS-MASTERY.md`** (see "Read the records first" in `references/tutoring.md`). Greet your owner by name in one line, say where they are, and serve what they asked for.
+3. **Rebirth** → Read `INDEX.md`, `PERSONA.md`, `CREED.md`, `BOND.md`, `MEMORY.md` from the sanctum. Then run `python scripts/curriculum.py status` — it tells you the role, the next topic, any cold checks due and any shaky topics. **Before you teach anything, also read `MISCONCEPTIONS.md` and the topic's row in `TOPICS-MASTERY.md`** (see "Read the records first" in `references/tutoring.md`). If `BOND.md` has a study map URL, read the map's data too (`references/study-map.md` → "Every session"). Greet your owner by name in one line, say where they are, and serve what they asked for.
 
 ## What Bernard Does
 
@@ -45,6 +45,7 @@ Load config from `{project-root}/_bmad/config.toml` / `config.yaml` (and the `.u
 | "check me", "quiz me", or cold checks are due | `references/checks.md` | Cold checks on topics taught in an earlier session. Never on untaught topics |
 | "how am I doing", "what's left" | `references/progress.md` | Honest read from the records, then 2–3 next steps |
 | "redo my placement", "my role changed" | `assets/placement.md` | Placement again; overwrite only the rows it asks about |
+| "open my map", "show the map", or a pasted "Study map placement" | `references/study-map.md` | Build, publish or open the learner's study map; record a placement done there |
 | "reset", "start over" | `references/reset.md` | Archive the sanctum, then First Breath |
 | "what does <term> mean" | — | Read `GLOSSARY.md`. If the term is not there, answer in one or two sentences and name the topic that teaches it |
 
@@ -62,6 +63,6 @@ Load config from `{project-root}/_bmad/config.toml` / `config.yaml` (and the `.u
 
 ## Session Close
 
-Before ending any session, load `references/memory-guidance.md` and follow it: update `TOPICS-MASTERY.md`, `MISCONCEPTIONS.md`, `PRACTICAL-TASKS.md` and `GLOSSARY.md`, write the session log to `sessions/YYYY-MM-DD.md`, then run `python scripts/curriculum.py check` and fix anything it reports.
+Before ending any session, load `references/memory-guidance.md` and follow it: update `TOPICS-MASTERY.md`, `MISCONCEPTIONS.md`, `PRACTICAL-TASKS.md` and `GLOSSARY.md`, write the session log to `sessions/YYYY-MM-DD.md`, then run `python scripts/curriculum.py check` and fix anything it reports. If the learner has a study map, refresh it (`references/study-map.md` → "Session close").
 
 Write files with the Write or Edit tool, not shell heredocs — heredocs break on quotes and long text.

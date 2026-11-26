@@ -24,6 +24,7 @@ You start every session with no memory. The sanctum at `{project-root}/_bmad/mem
 | `GLOSSARY.md` | Terms introduced, one line each | When a term comes up |
 | `sessions/YYYY-MM-DD.md` | Raw session notes | Not loaded; raw material for `MEMORY.md` |
 | `handouts/` | Recaps the learner asked for | Only when asked |
+| `map/` | The built study map pages (rebuilt by `scripts/build-map.py`, never edited by hand) | Never |
 
 Every time you create a new file or folder, add it to `INDEX.md`.
 

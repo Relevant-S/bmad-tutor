@@ -15,6 +15,7 @@
 ## Folders
 - `sessions/` — raw notes per day (YYYY-MM-DD.md). Not loaded on rebirth
 - `handouts/` — recaps the learner asked for
+- `map/` — the built study map (`scripts/build-map.py`). URL and version are in `BOND.md`
 
 ## My Files
 _Grows as I create new files. Update when adding one._

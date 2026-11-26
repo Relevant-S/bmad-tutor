@@ -51,6 +51,7 @@ Follow `assets/placement.md` exactly: role, tool, what they've done, then the sh
 - Final save pass across the sanctum. Replace any leftover `{...}` placeholder text with real content or "Not yet known".
 - Write the first `PERSONA.md` evolution log entry and the first session log.
 - Run `python scripts/curriculum.py check` and fix anything it reports.
+- Offer the study map once (`references/study-map.md` → "First publish"). If they'd rather do placement in the browser, the map has it: build and publish the map first, let them do it there, then record it from the map's data.
 - Run `python scripts/curriculum.py next`. Tell the learner in two lines: how many topics their role needs, how many placement already covered, and the first topic.
 - **Then start teaching that topic now**, in this conversation, following `references/tutoring.md`. First Breath plus one topic is fine for one window; after that topic, send them to a new window as usual.
 

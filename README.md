@@ -66,6 +66,24 @@ Then he teaches your first topic straight away.
 
 **One topic per conversation.** When a topic is done, Bernard tells you to start a new session for the next one. That's one of the BMad practices he teaches (`practice-fresh-context` — a new context window for each workflow). Your progress is in files, so nothing is lost.
 
+## Your study map
+
+Say "open my map" (or accept Bernard's offer after your first session). The map is a web page with:
+
+- **Your path** — the topics your role needs, in Bernard's order, with your status on each, the next topic and any cold checks due.
+- **Map** — all 45 topics in tiers. Tap one to see what it rests on and what it unlocks.
+- **A card per topic** — why it matters, key ideas, common mistakes, two questions to check yourself, and a small task. A card is a preview; Bernard still teaches the topic in full.
+- **Placement** — the same placement Bernard runs in chat, in your browser.
+- **Glossary** — every term, with the topic that teaches it.
+
+In the Claude desktop app, Bernard publishes your own private copy next to the chat and refreshes it at the end of each session. Your read marks and self-checks are saved with it, and Bernard can see them. Anywhere else, open `_bmad/memory/bmad-tutor/map/bmad-study-map.html` in a browser; there your marks stay in that browser.
+
+**The statuses on the map always come from Bernard's record.** Nothing you click on the map changes them. To build the page yourself:
+
+```powershell
+python .claude/skills/agent-bmad-tutor/scripts/build-map.py .
+```
+
 ## Where your progress lives
 
 Everything about you is in `_bmad/memory/bmad-tutor/`. The main files:
@@ -117,6 +135,7 @@ The script only reads your files. It never changes them.
 │   ├── checks.md              cold checks in later sessions
 │   ├── progress.md            the honest progress read
 │   ├── memory-guidance.md     how the memory folder is kept
+│   ├── study-map.md           build, publish and refresh your study map
 │   └── reset.md               archive and start over
 ├── assets/
 │   ├── placement.md           the placement questions and rules
@@ -126,10 +145,14 @@ The script only reads your files. It never changes them.
 │   │   ├── bmad-core/           7 topics: what BMad is, the phases, the 3 practices
 │   │   ├── role-dev/            11 topics: the developer role
 │   │   └── role-ba/             9 topics: the business analyst role
+│   ├── map/
+│   │   ├── study-map.template.html   the study map page
+│   │   └── lessons/                  one learner-facing card per topic
 │   └── *-template.md          starting files for a new memory folder
 └── scripts/
     ├── init-sanctum.py        creates the memory folder
     ├── curriculum.py          reads your record: next topic, prerequisite gate, cold checks due
+    ├── build-map.py           builds your study map from the cards and your record
     ├── count_tokens.py        rough token estimate, used in a few lessons
     └── tests/                 tests for the scripts
 MAPPING.md                   what came from the CCAF tutor and the academy, and why
